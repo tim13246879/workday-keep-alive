@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Unofficial UBC Workday Keep Alive",
+  "version": "1.0.0",
+  "description": "Unofficial helper that keeps an open UBC Workday session active and handles its session-timeout warning.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "permissions": [
+    "alarms",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://wd10.myworkday.com/ubc/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://wd10.myworkday.com/ubc/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
